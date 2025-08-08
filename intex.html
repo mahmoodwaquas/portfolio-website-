@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>My Portfolio</title>
+  <style>
+    /* Reset & base styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      background-color: #f9f9f9;
+      color: #333;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    a {
+      color: #007bff;
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    header {
+      background-color: #222;
+      color: white;
+      padding: 20px 0;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+    header h1 {
+      margin-bottom: 5px;
+      font-size: 2.5rem;
+    }
+    header p {
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: #ccc;
+    }
+
+    nav {
+      margin-top: 10px;
+    }
+    nav a {
+      margin: 0 15px;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 0 20px;
+      flex-grow: 1;
+    }
+
+    section {
+      margin-bottom: 60px;
+    }
+    section h2 {
+      font-size: 2rem;
+      color: #222;
+      margin-bottom: 20px;
+      border-bottom: 3px solid #007bff;
+      padding-bottom: 6px;
+      width: max-content;
+    }
+
+    /* About */
+    #about p {
+      font-size: 1.15rem;
+      max-width: 650px;
+      margin-top: 15px;
+    }
+    #about img {
+      max-width: 180px;
+      border-radius: 50%;
+      margin-top: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      display: block;
+    }
+
+    /* Projects */
+    #projects .project-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+      gap: 20px;
+    }
+    .project-card {
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+      padding: 20px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .project-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+    .project-name {
+      font-weight: 700;
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      color: #007bff;
+    }
+    .project-desc {
+      flex-grow: 1;
+      font-size: 1rem;
+      color: #555;
+      margin-bottom: 15px;
+      line-height: 1.4;
+    }
+    .project-links a {
+      margin-right: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    /* Skills */
+    #skills ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      padding-left: 0;
+    }
+    #skills li {
+      background-color: #007bff;
+      color: white;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 20px;
+      box-shadow: 0 2px 8px rgba(0,123,255,0.3);
+      user-select: none;
+    }
+
+    /* Contact */
+    #contact form {
+      max-width: 500px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    #contact label {
+      font-weight: 600;
+    }
+    #contact input, #contact textarea {
+      padding: 10px;
+      border: 1.5px solid #ccc;
+      border-radius: 5px;
+      font-size: 1rem;
+      transition: border-color 0.25s ease;
+      resize: vertical;
+      font-family: inherit;
+    }
+    #contact input:focus, #contact textarea:focus {
+      border-color: #007bff;
+      outline: none;
+    }
+    #contact button {
+      width: fit-content;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      font-weight: 700;
+      padding: 12px 25px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      align-self: flex-start;
+    }
+    #contact button:hover {
+      background-color: #0056b3;
+    }
+
+    /* Education */
+    #education .education-list {
+      max-width: 700px;
+      margin-top: 10px;
+    }
+    .education-item {
+      background-color: white;
+      padding: 15px 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+    .education-item h3 {
+      font-size: 1.25rem;
+      color: #007bff;
+      margin-bottom: 5px;
+    }
+    .education-item span {
+      font-weight: 600;
+      color: #555;
+    }
+    .education-item p {
+      margin-top: 8px;
+      color: #444;
+      font-size: 1rem;
+    }
+
+    /* Internship */
+    #internship .internship-list {
+      max-width: 700px;
+      margin-top: 10px;
+    }
+    .internship-item {
+      background-color: white;
+      padding: 15px 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+    .internship-item h3 {
+      font-size: 1.25rem;
+      color: #007bff;
+      margin-bottom: 5px;
+    }
+    .internship-item span {
+      font-weight: 600;
+      color: #555;
+    }
+    .internship-item p {
+      margin-top: 8px;
+      color: #444;
+      font-size: 1rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px 0;
+      background-color: #222;
+      color: #aaa;
+      font-size: 0.9rem;
+      margin-top: auto;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2rem;
+      }
+      nav a {
+        margin: 0 10px;
+        font-size: 0.9rem;
+      }
+      #about img {
+        margin: 20px auto 0;
+      }
+      #education .education-list,
+      #internship .internship-list {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Mahmood Waquas P.A</h1>
+    <p>FRONTEND DEVELOPMENT| UX/UI DESIGN | BASIC COMPUTER KNOWLEDGE</p>
+    <nav>
+      <a href="#about" aria-label="About Me section">About</a>
+      <a href="#projects" aria-label="Projects section">Projects</a>
+      <a href="#education" aria-label="Education section">Education</a>
+      <a href="#internship" aria-label="Internship section">Internship</a>
+      <a href="#skills" aria-label="Skills section">Skills</a>
+      <a href="#contact" aria-label="Contact section">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="about" tabindex="0" aria-label="About Me">
+      <h2>About Me</h2>
+      <img src="C:\Users\sakee\Downloads\mahmood-removebg-preview (1).png" alt="mahmood-removebg-preview" />
+      <p>
+        Hello! I'm Mahmood Waquas, a passionate frontend developer with a keen eye for design and user experience. I love creating responsive and accessible web applications that provide a seamless user experience. With a solid foundation in HTML, CSS, and JavaScript, I enjoy turning complex problems into simple, beautiful, and intuitive designs.
+      </p>
+    </section>
+
+    <section id="projects" tabindex="0" aria-label="Projects">
+      <h2>Projects</h2>
+      <div class="project-list">
+        <article class="project-card" tabindex="0" aria-labelledby="project1-name" aria-describedby="project1-desc">
+          <h3 id="project1-name" class="project-name">Portfolio Website</h3>
+          <p id="project1-desc" class="project-desc"><b>Note:</b>A responsive portfolio website showcasing my skills and projects built with HTML, CSS, and JavaScript.</p>
+          <div class="project-links">
+            <a href="https://github.com/johndoe/portfolio" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository of Portfolio Website">GitHub</a>
+            <a href="https://johndoe.dev" target="_blank" rel="noopener noreferrer" aria-label="Live demo of Portfolio Website">Live Demo</a>
+          </div>
+        </article>
+
+        <article class="project-card" tabindex="0" aria-labelledby="project2-name" aria-describedby="project2-desc">
+          <h3 id="project2-name" class="project-name">A Book key note      </h3>
+          <p id="project2-desc" class="project-desc"><p><b>Note:</b> Always back up your important data regularly to avoid unexpected loss.</p>     
+          <div class="project-links">
+            <a href="https://github.com/johndoe/task-manager" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository of Task Manager App">GitHub</a>
+            <a href="https://task.johndoe.dev" target="_blank" rel="noopener noreferrer" aria-label="Live demo of Task Manager App">Live Demo</a>
+          </div>
+        </article>
+
+        <article class="project-card" tabindex="0" aria-labelledby="project3-name" aria-describedby="project3-desc">
+          <h3 id="project3-name" class="project-name">navbar clother fashion e-commerce</h3>
+          <p id="project3-desc" class="project-desc"><p>Welcome to TrendyWear – your one-stop shop for stylish, affordable fashion. Explore the latest trends in clothing and accessories today!</p></p>
+          <div class="project-links">
+            <a href="https://github.com/johndoe/blog-platform" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository of Blog Platform">GitHub</a>
+            <a href="https://blog.johndoe.dev" target="_blank" rel="noopener noreferrer" aria-label="Live demo of Blog Platform">Live Demo</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="education" tabindex="0" aria-label="Education">
+      <h2>Education</h2>
+      <div class="education-list">
+        <div class="education-item">
+        
+
+<p><b>Higher Secondary Education (12th Standard)</b><br>
+K.H. Matriculation Boys Higher Secondary School, Tamil Nadu<br>
+Completed in Year: [2022]<br>
+Focus Subjects: Maths, Physics, Chemistry, Computer Science</p>
+
+<p><b>Secondary Education (10th Standard)</b><br>
+K.H. Matriculation Boys Higher Secondary School, Tamil Nadu<br>
+Completed in Year: [2020]</p>
+        </div>
+        <div class="education-item">
+<p>
+    <b>Bachelor of Computer Applications (BCA)</b><br>
+    C. Abdul Hakeem College<br>
+    Completed in 2025<br>
+    Gained strong skills in programming (HTML,CSS, JavaScript, Python), database management, and web development.
+  </p>   
+  
+    <p>
+    <b>Master of Computer Applications (MCA)</b><br>
+    MEASI College of Engineering<br>
+    Currently Pursuing (2025-2027)
+  </p>
+   </div>
+</section>
+
+    <section id="internship" tabindex="0" aria-label="Internship">
+      <h2>Internship</h2>
+      <div class="internship-list">
+        <div class="internship-item">
+          <h3>Software Development Intern</h3>
+          <span>Innovate Tech Solutions | Summer 2025</span>
+          <p>Contributed to frontend development of a web app using React, improved UI components, and participated in daily scrums. Worked closely with senior developers and learned agile methodologies.</p>
+        </div>
+       
+      </div>
+    </section>
+
+    <section id="skills" tabindex="0" aria-label="Skills">
+      <h2>Skills</h2>
+      <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JAVASCRIPT</li>
+        <li>HTML5 & CSS3</li>
+        <li>REACT</li>
+        <li>Git & GitHub</li>
+        <li>TypeScript</li>
+        <li>BASIC COMPTUTER</li>
+        <li>Python</li>
+      </ul>
+    </section>
+
+    <section id="contact" tabindex="0" aria-label="Contact Me">
+      <h2>Contact</h2>
+      <form id="contact-form" novalidate>
+        <label for="name">Name *</label>
+        <input type="text" id="name" name="name" required aria-required="true" aria-describedby="name-error" placeholder="Your name" />
+
+        <label for="email">Email *</label>
+        <input type="email" id="email" name="email" required aria-required="true" aria-describedby="email-error" placeholder="your.email@example.com" />
+
+        <label for="message">Message *</label>
+        <textarea id="message" name="message" rows="5" required aria-required="true" aria-describedby="message-error" placeholder="Your message here"></textarea>
+
+        <button type="submit">Send Message</button>
+
+        <p id="form-status" role="alert" aria-live="polite" style="margin-top: 15px; font-weight: 600;"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 MAHMOOD WAQUAS P.A. All rights reserved.
+  </footer>
+
+  <script>
+    const form = document.getElementById('contact-form');
+    const formStatus = document.getElementById('form-status');
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      // Clear previous messages
+      formStatus.textContent = '';
+      formStatus.style.color = '';
+
+      // Basic validation
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const message = form.message.value.trim();
+      const emailPattern = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+
+      let errors = [];
+
+      if(!name) errors.push('Please enter your name.');
+      if(!email) errors.push('Please enter your email.');
+      else if (!emailPattern.test(email)) errors.push('Please enter a valid email address.');
+      if(!message) errors.push('Please enter a message.');
+
+      if(errors.length > 0) {
+        formStatus.style.color = 'red';
+        formStatus.textContent = errors.join(' ');
+        return;
+      }
+
+      // Simulate sending message
+      formStatus.style.color = 'green';
+      formStatus.textContent = 'Sending...';
+
+      setTimeout(() => {
+        formStatus.textContent = 'Thank you for your message! I will get back to you soon.';
+        form.reset();
+      }, 1500);
+    });
+  </script>
+</body>
+</html>
